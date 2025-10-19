@@ -25,11 +25,6 @@ class Session(MutableMapping):
         created = data.get('created', None) if data else None
         session_data = data.get('session', None) if data else None
 
-        if self._new or created is None:
-            self._created = int(time.time())
-        else:
-            self._created = created
-
         if session_data is not None:
             self._mapping.update(session_data)
 
