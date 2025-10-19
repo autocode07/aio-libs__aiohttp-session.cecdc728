@@ -145,11 +145,6 @@ def session_middleware(storage):
     async def factory(request, handler):
         request[STORAGE_KEY] = storage
         raise_response = False
-        try:
-            response = await handler(request)
-        except web.HTTPException as exc:
-            response = exc
-            raise_response = True
         if not isinstance(response, web.StreamResponse):
             raise RuntimeError(
                 "Expect response, not {!r}".format(type(response)))
